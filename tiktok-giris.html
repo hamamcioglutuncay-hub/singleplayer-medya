@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Singleplayer · TikTok bağlantısı</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1020; color: #e8ecf8;
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 16px; box-sizing: border-box; }
+  main { max-width: 560px; width: 100%; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #aab3cc; margin: 0 0 16px; }
+  code { display: block; word-break: break-all; background: #151c33; border: 1px solid #2a3557; border-radius: 10px;
+         padding: 14px; font-size: 15px; color: #fff; }
+  button { margin-top: 12px; background: #00e8f8; color: #0b1020; border: 0; border-radius: 10px; padding: 10px 18px;
+           font-weight: 600; font-size: 15px; cursor: pointer; }
+  .err { color: #ff8fa3; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Singleplayer · TikTok bağlantısı</h1>
+  <p id="info">Bu sayfa yalnızca TikTok'un verdiği tek kullanımlık kodu gösterir; hiçbir veri kaydedilmez ya da başka yere gönderilmez.</p>
+  <code id="code">—</code>
+  <button id="copy" hidden>Kodu kopyala</button>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error");
+  const box = document.getElementById("code"), btn = document.getElementById("copy"), info = document.getElementById("info");
+  if (code) {
+    box.textContent = code;
+    info.textContent = "Kodu kopyalayıp Terminal'deki tiktok_auth.py'ye yapıştır. Kod birkaç dakika içinde geçersiz olur.";
+    btn.hidden = false;
+    btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = "Kopyalandı"; });
+  } else if (err) {
+    box.textContent = err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+    box.className = "err";
+    info.textContent = "TikTok izni verilmedi.";
+  }
+</script>
+</body>
+</html>
